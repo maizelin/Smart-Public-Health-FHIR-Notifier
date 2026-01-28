@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <title>FHIR App Launching...</title>
+    <script src="https://cdn.jsdelivr.net/npm/fhirclient/build/fhir-client.js"></script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f8f9fa;
+        }
+        .loader-container { text-align: center; }
+        .spinner {
+            border: 4px solid rgba(0, 0, 0, 0.1);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border-left-color: #09f;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        p { color: #666; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <div class="loader-container">
+        <div class="spinner"></div>
+        <p>正在連線至醫院 EHR 系統，請稍候...</p>
+    </div>
+
+    <script>
+        // SMART on FHIR 啟動配置
+        FHIR.oauth2.authorize({
+            // 您的 App 在 EHR 註冊的 Client ID
+            clientId: "public-health-notifier-app",
+            
+            // 請求的權限範圍 (Scope)
+            // launch: 取得啟動上下文
+            // patient/*.read: 讀取患者所有資料
+            // openid fhirUser: 驗證登入者身分
+            scope: "launch patient/*.read user/Patient.read openid fhirUser online_access",
+            
+            // 授權成功後跳轉回您的首頁 (index.html)
+            redirectUri: "index.html",
+            
+            // 指示授權伺服器顯示登入畫面 (可選)
+            completeInTarget: true
+        });
+    </script>
+</body>
+</html>
